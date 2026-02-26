@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Grid - NEXUS TRIALS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <canvas id="particles-canvas"></canvas>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span>⬡</span> NEXUS TRIALS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="games.html">GAMES</a></li>
+                <li><a href="leaderboard.html">LEADERBOARD</a></li>
+                <li><a href="register.html">REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="register.html" class="nav-cta">ENTER ARENA</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    
+    <div class="game-container">
+        <div class="container text-center mb-8">
+            <h1 class="text-5xl font-black mb-4" style="color: var(--neon-pink); text-shadow: 0 0 30px var(--neon-pink); font-family: 'Orbitron', sans-serif;">
+                <i class="fas fa-brain mr-3"></i> MEMORY GRID
+            </h1>
+            <p class="text-xl" style="color: var(--text-muted);">Remember the pattern or face the void</p>
+        </div>
+        
+        <div class="game-screen" id="game-screen">
+            <div class="game-stats mb-8" id="game-stats" style="display: none;">
+                <div class="stat-item">Level: <span id="level-display">1</span></div>
+                <div class="stat-item">Lives: <span id="lives-display">❤️❤️❤️</span></div>
+                <div class="stat-item">Score: <span id="score-display">0</span></div>
+            </div>
+            
+            <div id="game-content">
+                <div id="start-screen" class="text-center">
+                    <i class="fas fa-brain" style="font-size: 5rem; color: var(--neon-pink); text-shadow: 0 0 40px var(--neon-pink); margin-bottom: 2rem;"></i>
+                    <h2 class="text-4xl font-bold mb-6" style="color: var(--neon-pink);">MEMORY GRID</h2>
+                    <p class="text-xl mb-8" style="color: var(--text-light); line-height: 1.8;">
+                        Watch cells light up in sequence.<br>
+                        Click cells in the same order.<br>
+                        Each level adds more cells.<br>
+                        3 lives. Don't make mistakes.
+                    </p>
+                    <button onclick="startGame()" class="neon-btn neon-btn-pink neon-pulse">
+                        <i class="fas fa-play mr-2"></i> START TRIAL
+                    </button>
+                    <br><br>
+                    <a href="games.html" class="neon-btn neon-btn-red">
+                        <i class="fas fa-arrow-left mr-2"></i> BACK TO GAMES
+                    </a>
+                </div>
+                
+                <div id="play-screen" style="display: none;">
+                    <div id="status-message" class="text-center text-2xl mb-8" style="color: var(--neon-cyan); height: 40px;"></div>
+                    <div id="grid-container" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; max-width: 500px; margin: 0 auto;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+    <script>
+        let gameState = {
+            level: 1,
+            lives: 3,
+            score: 0,
+            sequence: [],
+            playerSequence: [],
+            isPlaying: false,
+            isShowingSequence: false
+        };
+        
+        function startGame() {
+            gameState = {
+                level: 1,
+                lives: 3,
+                score: 0,
+                sequence: [],
+                playerSequence: [],
+                isPlaying: true,
+                isShowingSequence: false
+            };
+            
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('play-screen').style.display = 'block';
+            document.getElementById('game-stats').style.display = 'flex';
+            
+            createGrid();
+            updateStats();
+            startLevel();
+        }
+        
+        function createGrid() {
+            const container = document.getElementById('grid-container');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < 16; i++) {
+                const cell = document.createElement('div');
+                cell.className = 'grid-cell';
+                cell.dataset.index = i;
+                cell.style.cssText = `
+                    aspect-ratio: 1;
+                    background: rgba(15, 15, 26, 0.8);
+                    border: 2px solid var(--neon-cyan);
+                    border-radius: 10px;
+                    cursor: pointer;
+                    transition: all 0.2s;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 2rem;
+                `;
+                cell.addEventListener('click', () => handleCellClick(i));
+                container.appendChild(cell);
+            }
+        }
+        
+        function startLevel() {
+            gameState.playerSequence = [];
+            
+            // Generate sequence
+            const sequenceLength = 2 + gameState.level;
+            gameState.sequence = [];
+            for (let i = 0; i < sequenceLength; i++) {
+                gameState.sequence.push(Math.floor(Math.random() * 16));
+            }
+            
+            document.getElementById('status-message').textContent = 'WATCH THE PATTERN...';
+            document.getElementById('status-message').style.color = 'var(--neon-cyan)';
+            
+            setTimeout(() => {
+                showSequence();
+            }, 1000);
+        }
+        
+        async function showSequence() {
+            gameState.isShowingSequence = true;
+            
+            for (let i = 0; i < gameState.sequence.length; i++) {
+                await highlightCell(gameState.sequence[i]);
+                await sleep(200);
+            }
+            
+            gameState.isShowingSequence = false;
+            document.getElementById('status-message').textContent = 'REPEAT THE PATTERN!';
+            document.getElementById('status-message').style.color = 'var(--neon-green)';
+        }
+        
+        function highlightCell(index) {
+            return new Promise((resolve) => {
+                const cells = document.querySelectorAll('.grid-cell');
+                const cell = cells[index];
+                
+                cell.style.background = 'var(--neon-pink)';
+                cell.style.boxShadow = '0 0 30px var(--neon-pink)';
+                cell.style.transform = 'scale(1.1)';
+                
+                setTimeout(() => {
+                    cell.style.background = 'rgba(15, 15, 26, 0.8)';
+                    cell.style.boxShadow = 'none';
+                    cell.style.transform = 'scale(1)';
+                    resolve();
+                }, 500);
+            });
+        }
+        
+        function handleCellClick(index) {
+            if (gameState.isShowingSequence || !gameState.isPlaying) return;
+            
+            gameState.playerSequence.push(index);
+            
+            // Visual feedback
+            const cells = document.querySelectorAll('.grid-cell');
+            const cell = cells[index];
+            cell.style.background = 'var(--neon-cyan)';
+            cell.style.boxShadow = '0 0 30px var(--neon-cyan)';
+            setTimeout(() => {
+                cell.style.background = 'rgba(15, 15, 26, 0.8)';
+                cell.style.boxShadow = 'none';
+            }, 200);
+            
+            // Check if correct
+            const currentIndex = gameState.playerSequence.length - 1;
+            if (gameState.playerSequence[currentIndex] !== gameState.sequence[currentIndex]) {
+                // Wrong!
+                handleWrongClick();
+                return;
+            }
+            
+            // Check if sequence complete
+            if (gameState.playerSequence.length === gameState.sequence.length) {
+                // Level complete!
+                handleLevelComplete();
+            }
+        }
+        
+        function handleWrongClick() {
+            gameState.lives--;
+            updateStats();
+            
+            document.getElementById('status-message').textContent = 'WRONG! LIFE LOST!';
+            document.getElementById('status-message').style.color = 'var(--neon-red)';
+            
+            if (gameState.lives <= 0) {
+                endGame();
+            } else {
+                setTimeout(() => {
+                    startLevel();
+                }, 1500);
+            }
+        }
+        
+        function handleLevelComplete() {
+            gameState.level++;
+            gameState.score += gameState.level * 100 + gameState.sequence.length * 10;
+            updateStats();
+            
+            document.getElementById('status-message').textContent = 'CORRECT! LEVEL UP!';
+            document.getElementById('status-message').style.color = 'var(--neon-green)';
+            
+            setTimeout(() => {
+                startLevel();
+            }, 1500);
+        }
+        
+        function updateStats() {
+            document.getElementById('level-display').textContent = gameState.level;
+            document.getElementById('score-display').textContent = gameState.score;
+            
+            const hearts = '❤️'.repeat(gameState.lives) + '🖤'.repeat(3 - gameState.lives);
+            document.getElementById('lives-display').textContent = hearts;
+        }
+        
+        function endGame() {
+            gameState.isPlaying = false;
+            
+            const result = gameState.level >= 5 ? 'SURVIVED' : 'ELIMINATED';
+            GameUtils.showGameResult(gameState.score, 'Memory Grid', result);
+        }
+        
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+    </script>
+</body>
+</html>

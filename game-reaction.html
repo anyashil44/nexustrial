@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reaction Trial - NEXUS TRIALS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <canvas id="particles-canvas"></canvas>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span>⬡</span> NEXUS TRIALS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="games.html">GAMES</a></li>
+                <li><a href="leaderboard.html">LEADERBOARD</a></li>
+                <li><a href="register.html">REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="register.html" class="nav-cta">ENTER ARENA</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    
+    <div class="game-container">
+        <div class="container text-center mb-8">
+            <h1 class="text-5xl font-black mb-4" style="color: var(--neon-cyan); text-shadow: 0 0 30px var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                <i class="fas fa-bolt mr-3"></i> REACTION TRIAL
+            </h1>
+            <p class="text-xl" style="color: var(--text-muted);">React faster than thought or face elimination</p>
+        </div>
+        
+        <div class="game-screen" id="game-screen">
+            <div class="game-stats mb-8" id="game-stats" style="display: none;">
+                <div class="stat-item">Round: <span id="round-display">1</span>/5</div>
+                <div class="stat-item">Best: <span id="best-time">---</span> ms</div>
+                <div class="stat-item">Avg: <span id="avg-time">---</span> ms</div>
+            </div>
+            
+            <div id="game-content" class="text-center">
+                <div id="start-screen">
+                    <i class="fas fa-bolt" style="font-size: 5rem; color: var(--neon-cyan); text-shadow: 0 0 40px var(--neon-cyan); margin-bottom: 2rem;"></i>
+                    <h2 class="text-4xl font-bold mb-6" style="color: var(--neon-cyan);">REACTION TRIAL</h2>
+                    <p class="text-xl mb-8" style="color: var(--text-light); line-height: 1.8;">
+                        Wait for the screen to flash.<br>
+                        Click immediately when you see the color change.<br>
+                        Complete 5 rounds.<br><br>
+                        <span style="color: var(--neon-green);">Reaction &lt; 400ms = SURVIVED</span><br>
+                        <span style="color: var(--neon-red);">Reaction &gt; 600ms = ELIMINATED</span>
+                    </p>
+                    <button onclick="startGame()" class="neon-btn neon-btn-green neon-pulse">
+                        <i class="fas fa-play mr-2"></i> START TRIAL
+                    </button>
+                    <br><br>
+                    <a href="games.html" class="neon-btn neon-btn-red">
+                        <i class="fas fa-arrow-left mr-2"></i> BACK TO GAMES
+                    </a>
+                </div>
+                
+                <div id="waiting-screen" style="display: none;">
+                    <h2 class="text-3xl font-bold mb-6" style="color: var(--neon-pink);">WAIT FOR FLASH...</h2>
+                    <p class="text-xl" style="color: var(--text-muted);">Stay focused. Don't click early.</p>
+                </div>
+                
+                <div id="flash-screen" style="display: none;">
+                    <h2 class="text-5xl font-bold" style="color: white; text-shadow: 0 0 50px white;">CLICK NOW!</h2>
+                </div>
+                
+                <div id="result-screen" style="display: none;">
+                    <h2 class="text-4xl font-bold mb-4" id="result-title"></h2>
+                    <div class="text-6xl font-black mb-6" id="result-time" style="font-family: 'Orbitron', sans-serif;"></div>
+                    <p class="text-xl mb-8" id="result-message"></p>
+                    <button onclick="nextRound()" class="neon-btn" id="next-btn">
+                        <i class="fas fa-forward mr-2"></i> NEXT ROUND
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+    <script>
+        let gameState = {
+            round: 0,
+            maxRounds: 5,
+            times: [],
+            startTime: 0,
+            waitTimeout: null,
+            flashTimeout: null,
+            falseStart: false
+        };
+        
+        function startGame() {
+            gameState = {
+                round: 0,
+                maxRounds: 5,
+                times: [],
+                startTime: 0,
+                waitTimeout: null,
+                flashTimeout: null,
+                falseStart: false
+            };
+            
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('game-stats').style.display = 'flex';
+            nextRound();
+        }
+        
+        function nextRound() {
+            if (gameState.round >= gameState.maxRounds) {
+                endGame();
+                return;
+            }
+            
+            gameState.round++;
+            gameState.falseStart = false;
+            
+            document.getElementById('round-display').textContent = gameState.round;
+            document.getElementById('result-screen').style.display = 'none';
+            document.getElementById('waiting-screen').style.display = 'block';
+            document.getElementById('flash-screen').style.display = 'none';
+            
+            // Change game screen background
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.style.background = 'rgba(15, 15, 26, 0.9)';
+            gameScreen.style.cursor = 'wait';
+            
+            // Random delay 1-5 seconds
+            const delay = Math.random() * 4000 + 1000;
+            
+            gameState.waitTimeout = setTimeout(() => {
+                showFlash();
+            }, delay);
+        }
+        
+        function showFlash() {
+            const colors = ['#00ffff', '#ff003c', '#ff00aa', '#00ff88'];
+            const randomColor = colors[Math.floor(Math.random() * colors.length)];
+            
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.style.background = randomColor;
+            gameScreen.style.boxShadow = `0 0 100px ${randomColor}`;
+            gameScreen.style.cursor = 'pointer';
+            
+            document.getElementById('waiting-screen').style.display = 'none';
+            document.getElementById('flash-screen').style.display = 'block';
+            
+            gameState.startTime = Date.now();
+        }
+        
+        function handleClick() {
+            if (document.getElementById('waiting-screen').style.display === 'block') {
+                // False start
+                gameState.falseStart = true;
+                clearTimeout(gameState.waitTimeout);
+                showFalseStart();
+                return;
+            }
+            
+            if (document.getElementById('flash-screen').style.display === 'block') {
+                // Valid click
+                const reactionTime = Date.now() - gameState.startTime;
+                gameState.times.push(reactionTime);
+                showResult(reactionTime);
+            }
+        }
+        
+        function showFalseStart() {
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.style.background = 'rgba(15, 15, 26, 0.9)';
+            gameScreen.style.boxShadow = '0 0 50px rgba(255, 0, 60, 0.3)';
+            gameScreen.style.cursor = 'default';
+            
+            document.getElementById('waiting-screen').style.display = 'none';
+            document.getElementById('flash-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            
+            document.getElementById('result-title').innerHTML = '<span style="color: var(--neon-red); text-shadow: 0 0 20px var(--neon-red);">FALSE START!</span>';
+            document.getElementById('result-time').innerHTML = '<i class="fas fa-exclamation-triangle" style="color: var(--neon-red);"></i>';
+            document.getElementById('result-message').innerHTML = '<span style="color: var(--neon-red);">You clicked too early. Penalty round!</span>';
+            
+            // Penalty: doesn't count, repeat round
+            gameState.round--;
+        }
+        
+        function showResult(time) {
+            const gameScreen = document.getElementById('game-screen');
+            gameScreen.style.background = 'rgba(15, 15, 26, 0.9)';
+            gameScreen.style.boxShadow = '0 0 50px rgba(0, 255, 255, 0.3)';
+            gameScreen.style.cursor = 'default';
+            
+            document.getElementById('flash-screen').style.display = 'none';
+            document.getElementById('result-screen').style.display = 'block';
+            
+            let resultColor, resultText, resultIcon;
+            if (time < 400) {
+                resultColor = 'var(--neon-green)';
+                resultText = 'SURVIVED';
+                resultIcon = 'fa-check-circle';
+            } else if (time < 600) {
+                resultColor = 'var(--neon-pink)';
+                resultText = 'ACCEPTABLE';
+                resultIcon = 'fa-minus-circle';
+            } else {
+                resultColor = 'var(--neon-red)';
+                resultText = 'ELIMINATED';
+                resultIcon = 'fa-skull';
+            }
+            
+            document.getElementById('result-title').innerHTML = `<span style="color: ${resultColor}; text-shadow: 0 0 20px ${resultColor};"><i class="fas ${resultIcon} mr-2"></i>${resultText}</span>`;
+            document.getElementById('result-time').innerHTML = `<span style="color: ${resultColor}; text-shadow: 0 0 30px ${resultColor};">${time} ms</span>`;
+            document.getElementById('result-message').textContent = `Reaction time: ${time < 400 ? 'Excellent!' : time < 600 ? 'Decent.' : 'Too slow!'}`;
+            
+            // Update stats
+            const bestTime = Math.min(...gameState.times);
+            const avgTime = Math.round(gameState.times.reduce((a, b) => a + b, 0) / gameState.times.length);
+            
+            document.getElementById('best-time').textContent = bestTime;
+            document.getElementById('avg-time').textContent = avgTime;
+            
+            if (gameState.round >= gameState.maxRounds) {
+                document.getElementById('next-btn').innerHTML = '<i class="fas fa-flag-checkered mr-2"></i> VIEW RESULTS';
+            }
+        }
+        
+        function endGame() {
+            const avgTime = Math.round(gameState.times.reduce((a, b) => a + b, 0) / gameState.times.length);
+            const bestTime = Math.min(...gameState.times);
+            const score = Math.max(0, 1000 - avgTime + (500 - bestTime));
+            
+            let result = avgTime < 400 ? 'SURVIVED' : 'ELIMINATED';
+            
+            GameUtils.showGameResult(score, 'Reaction Trial', result);
+        }
+        
+        // Event listener
+        document.getElementById('game-screen').addEventListener('click', handleClick);
+    </script>
+</body>
+</html>

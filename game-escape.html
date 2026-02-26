@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Escape Timer - NEXUS TRIALS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <canvas id="particles-canvas"></canvas>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span>⬡</span> NEXUS TRIALS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="games.html">GAMES</a></li>
+                <li><a href="leaderboard.html">LEADERBOARD</a></li>
+                <li><a href="register.html">REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="register.html" class="nav-cta">ENTER ARENA</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    
+    <div class="game-container">
+        <div class="container text-center mb-8">
+            <h1 class="text-5xl font-black mb-4" style="color: var(--neon-green); text-shadow: 0 0 30px var(--neon-green); font-family: 'Orbitron', sans-serif;">
+                <i class="fas fa-clock mr-3"></i> ESCAPE TIMER
+            </h1>
+            <p class="text-xl" style="color: var(--text-muted);">Complete 3 stages before time runs out</p>
+        </div>
+        
+        <div class="game-screen" id="game-screen">
+            <div class="game-stats mb-8" id="game-stats" style="display: none;">
+                <div class="stat-item">Time: <span id="time-display">90</span>s</div>
+                <div class="stat-item">Stage: <span id="stage-display">1</span>/3</div>
+                <div class="stat-item">Score: <span id="score-display">0</span></div>
+            </div>
+            
+            <div id="game-content">
+                <div id="start-screen" class="text-center">
+                    <i class="fas fa-clock" style="font-size: 5rem; color: var(--neon-green); text-shadow: 0 0 40px var(--neon-green); margin-bottom: 2rem;"></i>
+                    <h2 class="text-4xl font-bold mb-6" style="color: var(--neon-green);">ESCAPE TIMER</h2>
+                    <p class="text-xl mb-8" style="color: var(--text-light); line-height: 1.8;">
+                        3 Stages. 90 seconds total.<br>
+                        <strong>Stage 1:</strong> Order number tiles 1-9<br>
+                        <strong>Stage 2:</strong> Match color sequence<br>
+                        <strong>Stage 3:</strong> Solve 5 math problems<br>
+                        Complete all before time expires!
+                    </p>
+                    <button onclick="startGame()" class="neon-btn neon-btn-green neon-pulse">
+                        <i class="fas fa-play mr-2"></i> START TRIAL
+                    </button>
+                    <br><br>
+                    <a href="games.html" class="neon-btn neon-btn-red">
+                        <i class="fas fa-arrow-left mr-2"></i> BACK TO GAMES
+                    </a>
+                </div>
+                
+                <div id="play-screen" style="display: none;">
+                    <div id="stage-title" class="text-center text-3xl font-bold mb-6" style="color: var(--neon-cyan);"></div>
+                    <div id="stage-container"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+    <script>
+        let gameState = {
+            timeLeft: 90,
+            stage: 1,
+            score: 0,
+            isPlaying: false,
+            gameInterval: null,
+            colorSequence: [],
+            playerColorSequence: [],
+            mathQuestions: [],
+            mathAnswers: 0
+        };
+        
+        function startGame() {
+            gameState = {
+                timeLeft: 90,
+                stage: 1,
+                score: 0,
+                isPlaying: true,
+                gameInterval: null,
+                colorSequence: [],
+                playerColorSequence: [],
+                mathQuestions: [],
+                mathAnswers: 0
+            };
+            
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('play-screen').style.display = 'block';
+            document.getElementById('game-stats').style.display = 'flex';
+            
+            updateStats();
+            startGameLoop();
+            loadStage1();
+        }
+        
+        function startGameLoop() {
+            gameState.gameInterval = setInterval(() => {
+                gameState.timeLeft--;
+                updateStats();
+                
+                if (gameState.timeLeft <= 0) {
+                    endGame(false);
+                }
+            }, 1000);
+        }
+        
+        function updateStats() {
+            document.getElementById('time-display').textContent = gameState.timeLeft;
+            document.getElementById('stage-display').textContent = gameState.stage;
+            document.getElementById('score-display').textContent = gameState.score;
+        }
+        
+        // ========== STAGE 1: NUMBER ORDERING ==========
+        function loadStage1() {
+            document.getElementById('stage-title').textContent = 'STAGE 1: ORDER THE NUMBERS';
+            
+            const numbers = [1, 2, 3, 4, 5, 6, 7, 8, 9];
+            const shuffled = numbers.sort(() => Math.random() - 0.5);
+            
+            const container = document.getElementById('stage-container');
+            container.innerHTML = `
+                <p class="text-center mb-6" style="color: var(--text-muted);">Click tiles in order from 1 to 9</p>
+                <div id="number-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 400px; margin: 0 auto;"></div>
+            `;
+            
+            const grid = document.getElementById('number-grid');
+            let currentNumber = 1;
+            
+            shuffled.forEach(num => {
+                const tile = document.createElement('div');
+                tile.textContent = num;
+                tile.dataset.number = num;
+                tile.style.cssText = `
+                    aspect-ratio: 1;
+                    background: var(--bg-darker);
+                    border: 2px solid var(--neon-cyan);
+                    border-radius: 10px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    font-size: 3rem;
+                    font-weight: bold;
+                    color: var(--neon-cyan);
+                    cursor: pointer;
+                    transition: all 0.2s;
+                `;
+                
+                tile.addEventListener('click', function() {
+                    if (parseInt(this.dataset.number) === currentNumber) {
+                        this.style.background = 'var(--neon-green)';
+                        this.style.borderColor = 'var(--neon-green)';
+                        this.style.color = 'black';
+                        this.style.cursor = 'default';
+                        currentNumber++;
+                        
+                        if (currentNumber > 9) {
+                            gameState.score += 300;
+                            setTimeout(() => nextStage(), 500);
+                        }
+                    } else {
+                        this.style.background = 'var(--neon-red)';
+                        setTimeout(() => {
+                            this.style.background = 'var(--bg-darker)';
+                        }, 200);
+                    }
+                });
+                
+                grid.appendChild(tile);
+            });
+        }
+        
+        // ========== STAGE 2: COLOR SEQUENCE ==========
+        function loadStage2() {
+            gameState.stage = 2;
+            updateStats();
+            
+            document.getElementById('stage-title').textContent = 'STAGE 2: REMEMBER COLOR SEQUENCE';
+            
+            const colors = ['cyan', 'pink', 'red', 'green'];
+            gameState.colorSequence = [];
+            for (let i = 0; i < 4; i++) {
+                gameState.colorSequence.push(colors[Math.floor(Math.random() * colors.length)]);
+            }
+            gameState.playerColorSequence = [];
+            
+            const container = document.getElementById('stage-container');
+            container.innerHTML = `
+                <p class="text-center mb-6" style="color: var(--text-muted);">Watch the sequence, then repeat it...</p>
+                <div id="color-display" class="text-center mb-6" style="font-size: 2rem; height: 60px;"></div>
+                <div id="color-buttons" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; max-width: 400px; margin: 0 auto;"></div>
+            `;
+            
+            showColorSequence();
+        }
+        
+        async function showColorSequence() {
+            const display = document.getElementById('color-display');
+            
+            for (let color of gameState.colorSequence) {
+                display.textContent = color.toUpperCase();
+                display.style.color = `var(--neon-${color})`;
+                display.style.textShadow = `0 0 20px var(--neon-${color})`;
+                await sleep(800);
+                display.textContent = '';
+                await sleep(200);
+            }
+            
+            display.textContent = 'NOW YOU TRY!';
+            display.style.color = 'var(--neon-cyan)';
+            
+            createColorButtons();
+        }
+        
+        function createColorButtons() {
+            const container = document.getElementById('color-buttons');
+            const colors = ['cyan', 'pink', 'red', 'green'];
+            
+            colors.forEach(color => {
+                const btn = document.createElement('button');
+                btn.textContent = color.toUpperCase();
+                btn.className = 'neon-btn';
+                btn.style.cssText = `
+                    padding: 2rem;
+                    font-size: 1.5rem;
+                    border-color: var(--neon-${color});
+                    color: var(--neon-${color});
+                `;
+                
+                btn.addEventListener('click', () => handleColorClick(color));
+                container.appendChild(btn);
+            });
+        }
+        
+        function handleColorClick(color) {
+            gameState.playerColorSequence.push(color);
+            
+            if (gameState.playerColorSequence.length === gameState.colorSequence.length) {
+                if (JSON.stringify(gameState.playerColorSequence) === JSON.stringify(gameState.colorSequence)) {
+                    gameState.score += 400;
+                    document.getElementById('color-display').innerHTML = '<span style="color: var(--neon-green);">CORRECT!</span>';
+                    setTimeout(() => nextStage(), 1000);
+                } else {
+                    document.getElementById('color-display').innerHTML = '<span style="color: var(--neon-red);">WRONG!</span>';
+                    setTimeout(() => endGame(false), 1000);
+                }
+            }
+        }
+        
+        // ========== STAGE 3: MATH PROBLEMS ==========
+        function loadStage3() {
+            gameState.stage = 3;
+            gameState.mathAnswers = 0;
+            updateStats();
+            
+            document.getElementById('stage-title').textContent = 'STAGE 3: SOLVE MATH PROBLEMS';
+            
+            const container = document.getElementById('stage-container');
+            container.innerHTML = `
+                <p class="text-center mb-6" style="color: var(--text-muted);">Solve 5 problems quickly!</p>
+                <div id="math-problem" class="text-center text-4xl font-bold mb-6" style="color: var(--neon-pink);"></div>
+                <input type="number" id="math-input" class="neon-input" style="text-align: center; font-size: 2rem; max-width: 300px; margin: 0 auto;" placeholder="Answer">
+                <div class="text-center mt-4">
+                    <button onclick="checkMathAnswer()" class="neon-btn neon-btn-pink">SUBMIT</button>
+                </div>
+            `;
+            
+            generateMathProblem();
+            
+            document.getElementById('math-input').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') checkMathAnswer();
+            });
+        }
+        
+        function generateMathProblem() {
+            const a = Math.floor(Math.random() * 20) + 1;
+            const b = Math.floor(Math.random() * 20) + 1;
+            const ops = ['+', '-', '*'];
+            const op = ops[Math.floor(Math.random() * ops.length)];
+            
+            let answer;
+            if (op === '+') answer = a + b;
+            else if (op === '-') answer = a - b;
+            else answer = a * b;
+            
+            gameState.currentAnswer = answer;
+            document.getElementById('math-problem').textContent = `${a} ${op} ${b} = ?`;
+            document.getElementById('math-input').value = '';
+            document.getElementById('math-input').focus();
+        }
+        
+        function checkMathAnswer() {
+            const input = document.getElementById('math-input');
+            const userAnswer = parseInt(input.value);
+            
+            if (userAnswer === gameState.currentAnswer) {
+                gameState.mathAnswers++;
+                gameState.score += 100;
+                
+                if (gameState.mathAnswers >= 5) {
+                    endGame(true);
+                } else {
+                    input.style.borderColor = 'var(--neon-green)';
+                    setTimeout(() => {
+                        input.style.borderColor = 'var(--neon-cyan)';
+                        generateMathProblem();
+                    }, 300);
+                }
+            } else {
+                input.style.borderColor = 'var(--neon-red)';
+                setTimeout(() => {
+                    input.style.borderColor = 'var(--neon-cyan)';
+                }, 300);
+            }
+        }
+        
+        function nextStage() {
+            if (gameState.stage === 1) loadStage2();
+            else if (gameState.stage === 2) loadStage3();
+        }
+        
+        function endGame(success) {
+            gameState.isPlaying = false;
+            clearInterval(gameState.gameInterval);
+            
+            if (success) {
+                gameState.score += gameState.timeLeft * 10; // Bonus for time remaining
+            }
+            
+            const result = success ? 'ESCAPED' : 'ELIMINATED';
+            GameUtils.showGameResult(gameState.score, 'Escape Timer', result);
+        }
+        
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+    </script>
+</body>
+</html>

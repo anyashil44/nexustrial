@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Games - NEXUS TRIALS</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+    
+    <!-- Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span>⬡</span> NEXUS TRIALS
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="games.html">GAMES</a></li>
+                <li><a href="leaderboard.html">LEADERBOARD</a></li>
+                <li><a href="register.html">REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="register.html" class="nav-cta">ENTER ARENA</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-[50vh] flex items-center justify-center pt-32 pb-16">
+        <div class="container text-center">
+            <h1 class="text-6xl md:text-7xl font-black mb-6 scroll-reveal glitch" style="color: var(--neon-cyan); text-shadow: 0 0 30px var(--neon-cyan);">
+                SURVIVAL TRIALS
+            </h1>
+            <p class="text-xl md:text-2xl mb-4 scroll-reveal" style="color: var(--text-muted);">
+                Choose your trial. Prove your worth. Survive or be eliminated.
+            </p>
+        </div>
+    </section>
+    
+    <!-- Games Grid -->
+    <section class="py-20 relative">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="games-grid">
+                
+                <!-- Game Card 1: Reaction Trial -->
+                <div class="neon-card scroll-reveal">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, rgba(0, 255, 255, 0.3), rgba(0, 100, 255, 0.3));">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-bolt text-7xl" style="color: var(--neon-cyan); text-shadow: 0 0 40px var(--neon-cyan);"></i>
+                        </div>
+                    </div>
+                    <div class="mb-4 flex justify-between items-center">
+                        <h3 class="text-2xl font-bold" style="font-family: 'Orbitron', sans-serif; color: var(--neon-cyan);">
+                            Reaction Trial
+                        </h3>
+                        <span class="px-3 py-1 text-sm border border-red-500 rounded" style="color: var(--neon-red);">
+                            <i class="fas fa-warning mr-1"></i> HARD
+                        </span>
+                    </div>
+                    <p class="mb-4" style="color: var(--text-muted);">
+                        Test your reflexes under extreme pressure. React faster than the speed of thought or face elimination.
+                    </p>
+                    <div class="danger-level mb-4">
+                        <div class="danger-bar" style="width: 75%;"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="window.location.href='game-reaction.html'" class="neon-btn neon-btn-green flex-1">
+                            <i class="fas fa-play mr-2"></i> PLAY
+                        </button>
+                        <button onclick="GameUtils.openGameModal('reaction')" class="neon-btn" style="padding: 1rem;">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game Card 2: Memory Grid -->
+                <div class="neon-card scroll-reveal" style="animation-delay: 0.1s;">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, rgba(255, 0, 170, 0.3), rgba(170, 0, 255, 0.3));">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-brain text-7xl" style="color: var(--neon-pink); text-shadow: 0 0 40px var(--neon-pink);"></i>
+                        </div>
+                    </div>
+                    <div class="mb-4 flex justify-between items-center">
+                        <h3 class="text-2xl font-bold" style="font-family: 'Orbitron', sans-serif; color: var(--neon-pink);">
+                            Memory Grid
+                        </h3>
+                        <span class="px-3 py-1 text-sm border border-yellow-500 rounded" style="color: yellow;">
+                            <i class="fas fa-exclamation-circle mr-1"></i> MEDIUM
+                        </span>
+                    </div>
+                    <p class="mb-4" style="color: var(--text-muted);">
+                        Remember complex patterns in seconds. Your cognitive abilities determine survival.
+                    </p>
+                    <div class="danger-level mb-4">
+                        <div class="danger-bar" style="width: 60%;"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="window.location.href='game-memory.html'" class="neon-btn neon-btn-pink flex-1">
+                            <i class="fas fa-play mr-2"></i> PLAY
+                        </button>
+                        <button onclick="GameUtils.openGameModal('memory')" class="neon-btn" style="padding: 1rem;">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game Card 3: Survival Clicker -->
+                <div class="neon-card scroll-reveal" style="animation-delay: 0.2s;">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, rgba(255, 0, 60, 0.3), rgba(255, 100, 0, 0.3));">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-crosshairs text-7xl" style="color: var(--neon-red); text-shadow: 0 0 40px var(--neon-red);"></i>
+                        </div>
+                    </div>
+                    <div class="mb-4 flex justify-between items-center">
+                        <h3 class="text-2xl font-bold" style="font-family: 'Orbitron', sans-serif; color: var(--neon-red);">
+                            Survival Clicker
+                        </h3>
+                        <span class="px-3 py-1 text-sm border border-red-600 rounded" style="color: var(--neon-red); box-shadow: 0 0 10px var(--neon-red);">
+                            <i class="fas fa-skull mr-1"></i> EXTREME
+                        </span>
+                    </div>
+                    <p class="mb-4" style="color: var(--text-muted);">
+                        Hunt or be hunted. Click targets before they vanish. Miss and pay the price.
+                    </p>
+                    <div class="danger-level mb-4">
+                        <div class="danger-bar" style="width: 90%;"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="window.location.href='game-survival.html'" class="neon-btn neon-btn-red flex-1">
+                            <i class="fas fa-play mr-2"></i> PLAY
+                        </button>
+                        <button onclick="GameUtils.openGameModal('survival')" class="neon-btn" style="padding: 1rem;">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game Card 4: Escape Timer -->
+                <div class="neon-card scroll-reveal" style="animation-delay: 0.3s;">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, rgba(0, 255, 136, 0.3), rgba(0, 200, 100, 0.3));">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-clock text-7xl" style="color: var(--neon-green); text-shadow: 0 0 40px var(--neon-green);"></i>
+                        </div>
+                    </div>
+                    <div class="mb-4 flex justify-between items-center">
+                        <h3 class="text-2xl font-bold" style="font-family: 'Orbitron', sans-serif; color: var(--neon-green);">
+                            Escape Timer
+                        </h3>
+                        <span class="px-3 py-1 text-sm border border-red-500 rounded" style="color: var(--neon-red);">
+                            <i class="fas fa-warning mr-1"></i> HARD
+                        </span>
+                    </div>
+                    <p class="mb-4" style="color: var(--text-muted);">
+                        Solve puzzles under pressure. The clock is your enemy. Fail and be eliminated.
+                    </p>
+                    <div class="danger-level mb-4">
+                        <div class="danger-bar" style="width: 80%;"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="window.location.href='game-escape.html'" class="neon-btn neon-btn-green flex-1">
+                            <i class="fas fa-play mr-2"></i> PLAY
+                        </button>
+                        <button onclick="GameUtils.openGameModal('escape')" class="neon-btn" style="padding: 1rem;">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game Card 5: Neural Sync -->
+                <div class="neon-card scroll-reveal" style="animation-delay: 0.4s;">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, rgba(100, 255, 200, 0.3), rgba(0, 200, 255, 0.3));">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-radiation text-7xl" style="color: var(--neon-cyan); text-shadow: 0 0 40px var(--neon-cyan);"></i>
+                        </div>
+                    </div>
+                    <div class="mb-4 flex justify-between items-center">
+                        <h3 class="text-2xl font-bold" style="font-family: 'Orbitron', sans-serif; color: var(--neon-cyan);">
+                            Neural Sync
+                        </h3>
+                        <span class="px-3 py-1 text-sm border border-yellow-500 rounded" style="color: yellow;">
+                            <i class="fas fa-exclamation-circle mr-1"></i> MEDIUM
+                        </span>
+                    </div>
+                    <p class="mb-4" style="color: var(--text-muted);">
+                        Synchronize with the Nexus neural network. Speed and precision required.
+                    </p>
+                    <div class="danger-level mb-4">
+                        <div class="danger-bar" style="width: 65%;"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="window.location.href='game-reaction.html'" class="neon-btn flex-1">
+                            <i class="fas fa-play mr-2"></i> PLAY
+                        </button>
+                        <button onclick="GameUtils.openGameModal('neural')" class="neon-btn" style="padding: 1rem;">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Game Card 6: Shadow Protocol -->
+                <div class="neon-card scroll-reveal" style="animation-delay: 0.5s;">
+                    <div class="relative h-48 mb-4 rounded-lg overflow-hidden" style="background: linear-gradient(135deg, rgba(80, 0, 80, 0.5), rgba(0, 0, 0, 0.8));">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fas fa-shield text-7xl" style="color: var(--neon-pink); text-shadow: 0 0 40px var(--neon-pink);"></i>
+                        </div>
+                    </div>
+                    <div class="mb-4 flex justify-between items-center">
+                        <h3 class="text-2xl font-bold" style="font-family: 'Orbitron', sans-serif; color: var(--neon-pink);">
+                            Shadow Protocol
+                        </h3>
+                        <span class="px-3 py-1 text-sm border border-red-600 rounded" style="color: var(--neon-red); box-shadow: 0 0 10px var(--neon-red);">
+                            <i class="fas fa-skull mr-1"></i> EXTREME
+                        </span>
+                    </div>
+                    <p class="mb-4" style="color: var(--text-muted);">
+                        Navigate through shadowy sequences. One wrong move means elimination.
+                    </p>
+                    <div class="danger-level mb-4">
+                        <div class="danger-bar" style="width: 95%;"></div>
+                    </div>
+                    <div class="flex gap-2">
+                        <button onclick="window.location.href='game-memory.html'" class="neon-btn neon-btn-pink flex-1">
+                            <i class="fas fa-play mr-2"></i> PLAY
+                        </button>
+                        <button onclick="GameUtils.openGameModal('shadow')" class="neon-btn" style="padding: 1rem;">
+                            <i class="fas fa-info-circle"></i>
+                        </button>
+                    </div>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+    
+    <!-- Game Modal -->
+    <div id="game-modal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" onclick="GameUtils.closeGameModal()">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 id="modal-game-name" class="text-4xl font-bold mb-2 text-center" style="color: var(--neon-cyan); text-shadow: 0 0 20px var(--neon-cyan);"></h2>
+            <p class="text-center mb-6" style="color: var(--text-muted);">
+                Difficulty: <span id="modal-game-difficulty" class="font-bold" style="color: var(--neon-red);"></span>
+            </p>
+            <p id="modal-game-description" class="mb-6 text-lg" style="color: var(--text-light); line-height: 1.8;"></p>
+            
+            <h3 class="text-2xl font-bold mb-4" style="color: var(--neon-pink); font-family: 'Orbitron', sans-serif;">
+                <i class="fas fa-list mr-2"></i> RULES:
+            </h3>
+            <ul id="modal-game-rules" class="mb-8" style="color: var(--text-muted); list-style: none; padding-left: 0;">
+                <!-- Rules will be injected here -->
+            </ul>
+            
+            <div class="text-center">
+                <button id="modal-play-btn" class="neon-btn neon-btn-green">
+                    <i class="fas fa-play mr-2"></i> ENTER TRIAL
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>⬡ NEXUS TRIALS</h3>
+                <p>12 Trials. 1 Survivor. Zero Mercy.</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    The ultimate test of reflexes, memory, and survival instinct.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>NAVIGATION</h3>
+                <a href="index.html">Home</a>
+                <a href="games.html">Games</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="register.html">Register</a>
+                <a href="about.html">About</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>TRIALS</h3>
+                <a href="game-reaction.html">Reaction Trial</a>
+                <a href="game-memory.html">Memory Grid</a>
+                <a href="game-survival.html">Survival Clicker</a>
+                <a href="game-escape.html">Escape Timer</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>CONNECT</h3>
+                <div class="social-links">
+                    <a href="#" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" title="Twitch"><i class="fab fa-twitch"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2157 NEXUS CORP. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+</body>
+</html>

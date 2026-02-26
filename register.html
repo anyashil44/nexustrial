@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - NEXUS TRIALS</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+    
+    <!-- Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span>⬡</span> NEXUS TRIALS
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="games.html">GAMES</a></li>
+                <li><a href="leaderboard.html">LEADERBOARD</a></li>
+                <li><a href="register.html">REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="register.html" class="nav-cta">ENTER ARENA</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-32 pb-16">
+        <div class="container max-w-3xl">
+            <div class="text-center mb-12 scroll-reveal">
+                <h1 class="text-5xl md:text-6xl font-black mb-6" style="color: var(--neon-red); text-shadow: 0 0 30px var(--neon-red);">
+                    <i class="fas fa-user-plus mr-3"></i> ENTER THE NEXUS
+                </h1>
+                <p class="text-xl" style="color: var(--text-muted);">
+                    Register your profile and join the arena. Only the worthy survive.
+                </p>
+            </div>
+            
+            <!-- Registration Form -->
+            <div class="neon-card scroll-reveal">
+                <form id="registration-form">
+                    <div class="mb-6">
+                        <label class="block mb-2 text-lg" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                            <i class="fas fa-user mr-2"></i> PLAYER NAME *
+                        </label>
+                        <input type="text" id="player-name" class="neon-input" placeholder="Enter your player name" required>
+                        <div class="error-message" id="name-error"></div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-2 text-lg" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                            <i class="fas fa-envelope mr-2"></i> EMAIL *
+                        </label>
+                        <input type="email" id="email" class="neon-input" placeholder="your.email@nexus.com" required>
+                        <div class="error-message" id="email-error"></div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-2 text-lg" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                            <i class="fas fa-calendar mr-2"></i> AGE *
+                        </label>
+                        <input type="number" id="age" class="neon-input" placeholder="Must be 18 or older" min="18" max="99" required>
+                        <div class="error-message" id="age-error"></div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-2 text-lg" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                            <i class="fas fa-gamepad mr-2"></i> SELECT FIRST TRIAL *
+                        </label>
+                        <select id="game-select" class="neon-input" required>
+                            <option value="">Choose your first trial...</option>
+                            <option value="Reaction Trial">Reaction Trial (Hard)</option>
+                            <option value="Memory Grid">Memory Grid (Medium)</option>
+                            <option value="Survival Clicker">Survival Clicker (Extreme)</option>
+                            <option value="Escape Timer">Escape Timer (Hard)</option>
+                            <option value="Neural Sync">Neural Sync (Medium)</option>
+                            <option value="Shadow Protocol">Shadow Protocol (Extreme)</option>
+                        </select>
+                        <div class="error-message" id="game-error"></div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-2 text-lg" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                            <i class="fas fa-lock mr-2"></i> PASSWORD *
+                        </label>
+                        <input type="password" id="password" class="neon-input" placeholder="Minimum 6 characters" required>
+                        <div class="error-message" id="password-error"></div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-2 text-lg" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                            <i class="fas fa-lock mr-2"></i> CONFIRM PASSWORD *
+                        </label>
+                        <input type="password" id="confirm-password" class="neon-input" placeholder="Re-enter password" required>
+                        <div class="error-message" id="confirm-password-error"></div>
+                    </div>
+                    
+                    <div class="mb-8">
+                        <label class="flex items-start cursor-pointer">
+                            <input type="checkbox" id="terms" class="mt-1 mr-3" style="width: 20px; height: 20px;" required>
+                            <span style="color: var(--text-muted); line-height: 1.6;">
+                                I accept the <span style="color: var(--neon-red);">survival terms</span> and understand that elimination is permanent. I willingly enter the Nexus trials.
+                            </span>
+                        </label>
+                        <div class="error-message" id="terms-error"></div>
+                    </div>
+                    
+                    <div class="text-center">
+                        <button type="submit" class="neon-btn neon-btn-red neon-pulse">
+                            <i class="fas fa-bolt mr-2"></i> REGISTER & ENTER ARENA
+                        </button>
+                    </div>
+                </form>
+            </div>
+            
+            <p class="text-center mt-8" style="color: var(--text-muted);">
+                Already registered? <a href="games.html" style="color: var(--neon-cyan);">Enter Trials Now</a>
+            </p>
+        </div>
+    </section>
+    
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content text-center" style="border-color: var(--neon-green); box-shadow: 0 0 50px var(--neon-green);">
+            <div class="mb-6">
+                <i class="fas fa-check-circle" style="font-size: 5rem; color: var(--neon-green); text-shadow: 0 0 30px var(--neon-green);"></i>
+            </div>
+            <h2 class="text-4xl font-bold mb-4" style="color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green);">
+                PLAYER REGISTERED
+            </h2>
+            <p class="text-2xl mb-6" style="color: var(--text-light);">
+                YOU HAVE ENTERED THE NEXUS
+            </p>
+            <p class="mb-8" style="color: var(--text-muted);">
+                Welcome to the arena, <span id="registered-name" style="color: var(--neon-cyan);"></span>. Your survival begins now.
+            </p>
+            <div class="flex gap-4 justify-center">
+                <button onclick="window.location.href='games.html'" class="neon-btn neon-btn-green">
+                    <i class="fas fa-gamepad mr-2"></i> ENTER TRIALS
+                </button>
+                <button onclick="window.location.href='index.html'" class="neon-btn">
+                    <i class="fas fa-home mr-2"></i> HOME
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>⬡ NEXUS TRIALS</h3>
+                <p>12 Trials. 1 Survivor. Zero Mercy.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>NAVIGATION</h3>
+                <a href="index.html">Home</a>
+                <a href="games.html">Games</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="register.html">Register</a>
+                <a href="about.html">About</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>TRIALS</h3>
+                <a href="game-reaction.html">Reaction Trial</a>
+                <a href="game-memory.html">Memory Grid</a>
+                <a href="game-survival.html">Survival Clicker</a>
+                <a href="game-escape.html">Escape Timer</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>CONNECT</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-twitch"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2157 NEXUS CORP. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+    
+    <script>
+        // Form Validation
+        const form = document.getElementById('registration-form');
+        const inputs = {
+            name: document.getElementById('player-name'),
+            email: document.getElementById('email'),
+            age: document.getElementById('age'),
+            game: document.getElementById('game-select'),
+            password: document.getElementById('password'),
+            confirmPassword: document.getElementById('confirm-password'),
+            terms: document.getElementById('terms')
+        };
+        
+        // Real-time validation
+        inputs.name.addEventListener('input', validateName);
+        inputs.email.addEventListener('input', validateEmail);
+        inputs.age.addEventListener('input', validateAge);
+        inputs.password.addEventListener('input', validatePassword);
+        inputs.confirmPassword.addEventListener('input', validateConfirmPassword);
+        
+        function validateName() {
+            const name = inputs.name.value.trim();
+            const errorEl = document.getElementById('name-error');
+            
+            if (name.length < 3) {
+                showError(inputs.name, errorEl, 'Name must be at least 3 characters');
+                return false;
+            }
+            if (name.length > 20) {
+                showError(inputs.name, errorEl, 'Name must be less than 20 characters');
+                return false;
+            }
+            showSuccess(inputs.name, errorEl);
+            return true;
+        }
+        
+        function validateEmail() {
+            const email = inputs.email.value.trim();
+            const errorEl = document.getElementById('email-error');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            
+            if (!emailRegex.test(email)) {
+                showError(inputs.email, errorEl, 'Invalid email format');
+                return false;
+            }
+            showSuccess(inputs.email, errorEl);
+            return true;
+        }
+        
+        function validateAge() {
+            const age = parseInt(inputs.age.value);
+            const errorEl = document.getElementById('age-error');
+            
+            if (isNaN(age) || age < 18) {
+                showError(inputs.age, errorEl, 'You must be 18 or older to enter');
+                return false;
+            }
+            if (age > 99) {
+                showError(inputs.age, errorEl, 'Invalid age');
+                return false;
+            }
+            showSuccess(inputs.age, errorEl);
+            return true;
+        }
+        
+        function validatePassword() {
+            const password = inputs.password.value;
+            const errorEl = document.getElementById('password-error');
+            
+            if (password.length < 6) {
+                showError(inputs.password, errorEl, 'Password must be at least 6 characters');
+                return false;
+            }
+            showSuccess(inputs.password, errorEl);
+            
+            // Also revalidate confirm password if it has value
+            if (inputs.confirmPassword.value) {
+                validateConfirmPassword();
+            }
+            return true;
+        }
+        
+        function validateConfirmPassword() {
+            const password = inputs.password.value;
+            const confirmPassword = inputs.confirmPassword.value;
+            const errorEl = document.getElementById('confirm-password-error');
+            
+            if (password !== confirmPassword) {
+                showError(inputs.confirmPassword, errorEl, 'Passwords do not match');
+                return false;
+            }
+            showSuccess(inputs.confirmPassword, errorEl);
+            return true;
+        }
+        
+        function showError(input, errorEl, message) {
+            input.classList.remove('success');
+            input.classList.add('error');
+            errorEl.textContent = message;
+            errorEl.style.display = 'block';
+        }
+        
+        function showSuccess(input, errorEl) {
+            input.classList.remove('error');
+            input.classList.add('success');
+            errorEl.textContent = '';
+            errorEl.style.display = 'none';
+        }
+        
+        // Form submission
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Validate all fields
+            const isNameValid = validateName();
+            const isEmailValid = validateEmail();
+            const isAgeValid = validateAge();
+            const isPasswordValid = validatePassword();
+            const isConfirmPasswordValid = validateConfirmPassword();
+            
+            const gameSelected = inputs.game.value !== '';
+            if (!gameSelected) {
+                document.getElementById('game-error').textContent = 'Please select a trial';
+                document.getElementById('game-error').style.display = 'block';
+            } else {
+                document.getElementById('game-error').style.display = 'none';
+            }
+            
+            const termsAccepted = inputs.terms.checked;
+            if (!termsAccepted) {
+                document.getElementById('terms-error').textContent = 'You must accept the terms';
+                document.getElementById('terms-error').style.display = 'block';
+            } else {
+                document.getElementById('terms-error').style.display = 'none';
+            }
+            
+            // Check if all validations passed
+            if (isNameValid && isEmailValid && isAgeValid && isPasswordValid && 
+                isConfirmPasswordValid && gameSelected && termsAccepted) {
+                
+                // Save player name
+                GameUtils.setPlayerName(inputs.name.value.trim());
+                
+                // Show success modal
+                document.getElementById('registered-name').textContent = inputs.name.value.trim();
+                document.getElementById('success-modal').classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // Reset form
+                form.reset();
+                Object.values(inputs).forEach(input => {
+                    if (input.classList) {
+                        input.classList.remove('error', 'success');
+                    }
+                });
+            } else {
+                // Scroll to first error
+                const firstError = form.querySelector('.error');
+                if (firstError) {
+                    firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+            }
+        });
+    </script>
+</body>
+</html>

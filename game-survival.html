@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survival Clicker - NEXUS TRIALS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <canvas id="particles-canvas"></canvas>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span>⬡</span> NEXUS TRIALS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="games.html">GAMES</a></li>
+                <li><a href="leaderboard.html">LEADERBOARD</a></li>
+                <li><a href="register.html">REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="register.html" class="nav-cta">ENTER ARENA</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    
+    <div class="game-container">
+        <div class="container text-center mb-8">
+            <h1 class="text-5xl font-black mb-4" style="color: var(--neon-red); text-shadow: 0 0 30px var(--neon-red); font-family: 'Orbitron', sans-serif;">
+                <i class="fas fa-crosshairs mr-3"></i> SURVIVAL CLICKER
+            </h1>
+            <p class="text-xl" style="color: var(--text-muted);">Click targets before they vanish. Survive 60 seconds.</p>
+        </div>
+        
+        <div class="game-screen" id="game-screen">
+            <div class="game-stats mb-8" id="game-stats" style="display: none;">
+                <div class="stat-item">Time: <span id="time-display">60</span>s</div>
+                <div class="stat-item">Score: <span id="score-display">0</span></div>
+                <div class="stat-item">Combo: <span id="combo-display">0</span>x</div>
+            </div>
+            
+            <div id="game-content">
+                <div id="start-screen" class="text-center">
+                    <i class="fas fa-crosshairs" style="font-size: 5rem; color: var(--neon-red); text-shadow: 0 0 40px var(--neon-red); margin-bottom: 2rem;"></i>
+                    <h2 class="text-4xl font-bold mb-6" style="color: var(--neon-red);">SURVIVAL CLICKER</h2>
+                    <p class="text-xl mb-8" style="color: var(--text-light); line-height: 1.8;">
+                        Targets appear randomly.<br>
+                        Click them before they vanish (1.5 seconds).<br>
+                        Hit = +10 points | Miss = -5 points<br>
+                        Build combos: 3 hits = 1.5x | 5 hits = 2x<br>
+                        Survive 60 seconds!
+                    </p>
+                    <button onclick="startGame()" class="neon-btn neon-btn-red neon-pulse">
+                        <i class="fas fa-play mr-2"></i> START TRIAL
+                    </button>
+                    <br><br>
+                    <a href="games.html" class="neon-btn neon-btn-pink">
+                        <i class="fas fa-arrow-left mr-2"></i> BACK TO GAMES
+                    </a>
+                </div>
+                
+                <div id="play-screen" style="display: none; position: relative; min-height: 500px;">
+                    <div id="target-container" style="position: relative; width: 100%; height: 500px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+    <script>
+        let gameState = {
+            timeLeft: 60,
+            score: 0,
+            combo: 0,
+            hits: 0,
+            misses: 0,
+            isPlaying: false,
+            gameInterval: null,
+            spawnInterval: null,
+            spawnDelay: 1500,
+            targetLifetime: 1500
+        };
+        
+        function startGame() {
+            gameState = {
+                timeLeft: 60,
+                score: 0,
+                combo: 0,
+                hits: 0,
+                misses: 0,
+                isPlaying: true,
+                gameInterval: null,
+                spawnInterval: null,
+                spawnDelay: 1500,
+                targetLifetime: 1500
+            };
+            
+            document.getElementById('start-screen').style.display = 'none';
+            document.getElementById('play-screen').style.display = 'block';
+            document.getElementById('game-stats').style.display = 'flex';
+            
+            updateStats();
+            startGameLoop();
+            startTargetSpawner();
+        }
+        
+        function startGameLoop() {
+            gameState.gameInterval = setInterval(() => {
+                gameState.timeLeft--;
+                updateStats();
+                
+                // Increase difficulty
+                if (gameState.timeLeft % 15 === 0 && gameState.spawnDelay > 800) {
+                    gameState.spawnDelay -= 100;
+                    gameState.targetLifetime -= 100;
+                }
+                
+                if (gameState.timeLeft <= 0) {
+                    endGame();
+                }
+            }, 1000);
+        }
+        
+        function startTargetSpawner() {
+            function spawnTarget() {
+                if (!gameState.isPlaying) return;
+                
+                createTarget();
+                
+                gameState.spawnInterval = setTimeout(spawnTarget, gameState.spawnDelay);
+            }
+            
+            spawnTarget();
+        }
+        
+        function createTarget() {
+            const container = document.getElementById('target-container');
+            const target = document.createElement('div');
+            
+            const size = 60;
+            const maxX = container.clientWidth - size;
+            const maxY = container.clientHeight - size;
+            
+            const x = Math.random() * maxX;
+            const y = Math.random() * maxY;
+            
+            const colors = ['var(--neon-cyan)', 'var(--neon-pink)', 'var(--neon-red)', 'var(--neon-green)'];
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            
+            target.style.cssText = `
+                position: absolute;
+                left: ${x}px;
+                top: ${y}px;
+                width: ${size}px;
+                height: ${size}px;
+                background: ${color};
+                border: 2px solid white;
+                border-radius: 50%;
+                box-shadow: 0 0 30px ${color};
+                cursor: crosshair;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.5rem;
+                color: white;
+                animation: targetPulse 0.5s ease-in-out infinite;
+            `;
+            
+            target.innerHTML = '<i class="fas fa-crosshairs"></i>';
+            
+            // Click handler
+            target.addEventListener('click', function(e) {
+                e.stopPropagation();
+                handleTargetHit(target);
+            });
+            
+            container.appendChild(target);
+            
+            // Auto-remove after lifetime
+            setTimeout(() => {
+                if (target.parentElement) {
+                    handleTargetMiss(target);
+                }
+            }, gameState.targetLifetime);
+        }
+        
+        function handleTargetHit(target) {
+            gameState.hits++;
+            gameState.combo++;
+            
+            // Calculate multiplier
+            let multiplier = 1;
+            if (gameState.combo >= 5) multiplier = 2;
+            else if (gameState.combo >= 3) multiplier = 1.5;
+            
+            const points = Math.floor(10 * multiplier);
+            gameState.score += points;
+            
+            // Visual feedback
+            const explosion = document.createElement('div');
+            explosion.style.cssText = `
+                position: absolute;
+                left: ${target.style.left};
+                top: ${target.style.top};
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                background: var(--neon-green);
+                box-shadow: 0 0 50px var(--neon-green);
+                opacity: 1;
+                transform: scale(0);
+                pointer-events: none;
+                z-index: 1000;
+            `;
+            
+            target.parentElement.appendChild(explosion);
+            
+            setTimeout(() => {
+                explosion.style.transition = 'all 0.3s ease-out';
+                explosion.style.transform = 'scale(2)';
+                explosion.style.opacity = '0';
+            }, 10);
+            
+            setTimeout(() => explosion.remove(), 310);
+            
+            target.remove();
+            updateStats();
+        }
+        
+        function handleTargetMiss(target) {
+            if (!target.parentElement) return;
+            
+            gameState.misses++;
+            gameState.combo = 0;
+            gameState.score = Math.max(0, gameState.score - 5);
+            
+            target.style.background = 'var(--neon-red)';
+            target.style.animation = 'none';
+            setTimeout(() => target.remove(), 200);
+            
+            updateStats();
+        }
+        
+        function updateStats() {
+            document.getElementById('time-display').textContent = gameState.timeLeft;
+            document.getElementById('score-display').textContent = gameState.score;
+            document.getElementById('combo-display').textContent = gameState.combo;
+            
+            // Change combo color
+            const comboEl = document.getElementById('combo-display');
+            if (gameState.combo >= 5) {
+                comboEl.style.color = 'var(--neon-green)';
+            } else if (gameState.combo >= 3) {
+                comboEl.style.color = 'var(--neon-pink)';
+            } else {
+                comboEl.style.color = 'white';
+            }
+        }
+        
+        function endGame() {
+            gameState.isPlaying = false;
+            clearInterval(gameState.gameInterval);
+            clearTimeout(gameState.spawnInterval);
+            
+            // Remove all remaining targets
+            document.getElementById('target-container').innerHTML = '';
+            
+            const result = gameState.score >= 500 ? 'SURVIVED' : 'ELIMINATED';
+            GameUtils.showGameResult(gameState.score, 'Survival Clicker', result);
+        }
+        
+        // Add animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes targetPulse {
+                0%, 100% { transform: scale(1); }
+                50% { transform: scale(1.1); }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>

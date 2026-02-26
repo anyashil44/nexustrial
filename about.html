@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About - NEXUS TRIALS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="scroll-progress"></div>
+    <canvas id="particles-canvas"></canvas>
+    
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo"><span>⬡</span> NEXUS TRIALS</a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="games.html">GAMES</a></li>
+                <li><a href="leaderboard.html">LEADERBOARD</a></li>
+                <li><a href="register.html">REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="register.html" class="nav-cta">ENTER ARENA</a></li>
+            </ul>
+            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+    
+    <section class="relative min-h-[60vh] flex items-center justify-center pt-32 pb-16">
+        <div class="container text-center">
+            <h1 class="text-6xl md:text-7xl font-black mb-6 scroll-reveal glitch" style="color: var(--neon-red); text-shadow: 0 0 30px var(--neon-red);">
+                THE NEXUS TRIALS
+            </h1>
+            <p class="text-2xl scroll-reveal" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                ORIGIN STORY
+            </p>
+        </div>
+    </section>
+    
+    <section class="py-20">
+        <div class="container max-w-5xl">
+            <div class="neon-card scroll-reveal mb-12">
+                <h2 class="text-4xl font-bold mb-6" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;">
+                    <i class="fas fa-book-open mr-3"></i> WHAT IS NEXUS TRIALS?
+                </h2>
+                <p class="text-lg mb-4" style="color: var(--text-light); line-height: 1.8;">
+                    In the year 2157, humanity's survival depends on mental agility, lightning reflexes, and unbreakable resolve. The Nexus Corporation created the ultimate testing ground—a digital arena where only the sharpest minds and fastest reactions survive.
+                </p>
+                <p class="text-lg" style="color: var(--text-light); line-height: 1.8;">
+                    Contestants enter voluntarily, seeking glory, fortune, or simply the thrill of proving they are among the elite. The trials are designed to push human capabilities to their absolute limits. There is no second place. Only survival.
+                </p>
+            </div>
+            
+            <div class="neon-card scroll-reveal mb-12" style="border-color: var(--neon-red);">
+                <h2 class="text-4xl font-bold mb-6" style="color: var(--neon-red); font-family: 'Orbitron', sans-serif;">
+                    <i class="fas fa-gavel mr-3"></i> THE RULES OF THE ARENA
+                </h2>
+                <div class="space-y-4">
+                    <div class="flex items-start">
+                        <span class="text-3xl mr-4" style="color: var(--neon-cyan);">01</span>
+                        <p class="text-lg" style="color: var(--text-light);">Enter at your own risk. Elimination is permanent within the trial.</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-3xl mr-4" style="color: var(--neon-cyan);">02</span>
+                        <p class="text-lg" style="color: var(--text-light);">Complete all objectives before time expires or face elimination.</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-3xl mr-4" style="color: var(--neon-cyan);">03</span>
+                        <p class="text-lg" style="color: var(--text-light);">Your score determines your rank. Higher ranks earn legendary status.</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-3xl mr-4" style="color: var(--neon-cyan);">04</span>
+                        <p class="text-lg" style="color: var(--text-light);">No external assistance. Your mind and reflexes alone will carry you.</p>
+                    </div>
+                    <div class="flex items-start">
+                        <span class="text-3xl mr-4" style="color: var(--neon-cyan);">05</span>
+                        <p class="text-lg" style="color: var(--text-light);">Survivors enter the Hall of Legends. Failures are forgotten.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="neon-card scroll-reveal mb-12" style="border-color: var(--neon-pink);">
+                <h2 class="text-4xl font-bold mb-6" style="color: var(--neon-pink); font-family: 'Orbitron', sans-serif;">
+                    <i class="fas fa-timeline mr-3"></i> COMPETITION TIMELINE
+                </h2>
+                <div class="space-y-6">
+                    <div class="border-l-4 border-cyan-400 pl-6 py-2">
+                        <h3 class="text-2xl font-bold mb-2" style="color: var(--neon-cyan);">STAGE 1: REGISTRATION</h3>
+                        <p style="color: var(--text-muted);">Players register and prepare for trials. Mental conditioning begins.</p>
+                    </div>
+                    <div class="border-l-4 border-green-400 pl-6 py-2">
+                        <h3 class="text-2xl font-bold mb-2" style="color: var(--neon-green);">STAGE 2: PRELIMINARY TRIALS</h3>
+                        <p style="color: var(--text-muted);">Basic reflex and memory tests. 60% elimination rate.</p>
+                    </div>
+                    <div class="border-l-4 border-yellow-400 pl-6 py-2">
+                        <h3 class="text-2xl font-bold mb-2" style="color: yellow;">STAGE 3: ADVANCED CHALLENGES</h3>
+                        <p style="color: var(--text-muted);">Complex patterns, extreme pressure situations. Only elites survive.</p>
+                    </div>
+                    <div class="border-l-4 border-red-500 pl-6 py-2">
+                        <h3 class="text-2xl font-bold mb-2" style="color: var(--neon-red);">STAGE 4: FINAL ELIMINATION</h3>
+                        <p style="color: var(--text-muted);">The ultimate test. One survivor emerges victorious.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="neon-card scroll-reveal" style="border-color: var(--neon-green);">
+                <h2 class="text-4xl font-bold mb-8 text-center" style="color: var(--neon-green); font-family: 'Orbitron', sans-serif;">
+                    <i class="fas fa-users mr-3"></i> THE COUNCIL
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="text-center p-6 border border-cyan-400 rounded" style="background: rgba(0,255,255,0.05);">
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-cyan-400 flex items-center justify-center" style="background: rgba(0,255,255,0.1);">
+                            <i class="fas fa-brain text-4xl" style="color: var(--neon-cyan);"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2" style="color: var(--neon-cyan);">DR. NOVA CHEN</h3>
+                        <p class="text-sm mb-2" style="color: var(--neon-pink);">Chief Neural Architect</p>
+                        <p style="color: var(--text-muted);">Designer of the cognitive trials. Former champion survivor.</p>
+                    </div>
+                    <div class="text-center p-6 border border-pink-500 rounded" style="background: rgba(255,0,170,0.05);">
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-pink-500 flex items-center justify-center" style="background: rgba(255,0,170,0.1);">
+                            <i class="fas fa-bolt text-4xl" style="color: var(--neon-pink);"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2" style="color: var(--neon-pink);">APEX STRIKER</h3>
+                        <p class="text-sm mb-2" style="color: var(--neon-red);">Combat Systems Director</p>
+                        <p style="color: var(--text-muted);">Master of reflex-based trials. Undefeated in 47 rounds.</p>
+                    </div>
+                    <div class="text-center p-6 border border-green-400 rounded" style="background: rgba(0,255,136,0.05);">
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-green-400 flex items-center justify-center" style="background: rgba(0,255,136,0.1);">
+                            <i class="fas fa-shield text-4xl" style="color: var(--neon-green);"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2" style="color: var(--neon-green);">SENTINEL KANE</h3>
+                        <p class="text-sm mb-2" style="color: var(--neon-cyan);">Security Overseer</p>
+                        <p style="color: var(--text-muted);">Ensures fair play. Zero tolerance for cheaters.</p>
+                    </div>
+                    <div class="text-center p-6 border border-red-500 rounded" style="background: rgba(255,0,60,0.05);">
+                        <div class="w-24 h-24 mx-auto mb-4 rounded-full border-2 border-red-500 flex items-center justify-center" style="background: rgba(255,0,60,0.1);">
+                            <i class="fas fa-skull text-4xl" style="color: var(--neon-red);"></i>
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2" style="color: var(--neon-red);">THE ARCHITECT</h3>
+                        <p class="text-sm mb-2" style="color: var(--neon-pink);">Nexus Founder</p>
+                        <p style="color: var(--text-muted);">Identity unknown. Created the Nexus system in 2140.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>⬡ NEXUS TRIALS</h3>
+                <p>12 Trials. 1 Survivor. Zero Mercy.</p>
+            </div>
+            <div class="footer-section">
+                <h3>NAVIGATION</h3>
+                <a href="index.html">Home</a>
+                <a href="games.html">Games</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="register.html">Register</a>
+                <a href="about.html">About</a>
+            </div>
+            <div class="footer-section">
+                <h3>TRIALS</h3>
+                <a href="game-reaction.html">Reaction Trial</a>
+                <a href="game-memory.html">Memory Grid</a>
+                <a href="game-survival.html">Survival Clicker</a>
+                <a href="game-escape.html">Escape Timer</a>
+            </div>
+            <div class="footer-section">
+                <h3>CONNECT</h3>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#"><i class="fab fa-discord"></i></a>
+                    <a href="#"><i class="fab fa-youtube"></i></a>
+                    <a href="#"><i class="fab fa-twitch"></i></a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">© 2157 NEXUS CORP. ALL RIGHTS RESERVED.</div>
+    </footer>
+    
+    <script src="js/main.js"></script>
+</body>
+</html>

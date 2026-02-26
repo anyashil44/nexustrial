@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leaderboard - NEXUS TRIALS</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- Scroll Progress Bar -->
+    <div id="scroll-progress"></div>
+    
+    <!-- Particles Background -->
+    <canvas id="particles-canvas"></canvas>
+    
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <a href="index.html" class="nav-logo">
+                <span>⬡</span> NEXUS TRIALS
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">HOME</a></li>
+                <li><a href="games.html">GAMES</a></li>
+                <li><a href="leaderboard.html">LEADERBOARD</a></li>
+                <li><a href="register.html">REGISTER</a></li>
+                <li><a href="about.html">ABOUT</a></li>
+                <li><a href="register.html" class="nav-cta">ENTER ARENA</a></li>
+            </ul>
+            <button class="mobile-menu-btn">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="relative min-h-[40vh] flex items-center justify-center pt-32 pb-16">
+        <div class="container text-center">
+            <h1 class="text-6xl md:text-7xl font-black mb-6 scroll-reveal" style="color: var(--neon-cyan); text-shadow: 0 0 30px var(--neon-cyan);">
+                <i class="fas fa-trophy mr-4"></i> HALL OF SURVIVORS
+            </h1>
+            <p class="text-xl md:text-2xl scroll-reveal" style="color: var(--text-muted);">
+                Only the strongest are recorded. Where do you stand?
+            </p>
+        </div>
+    </section>
+    
+    <!-- Stats Cards -->
+    <section class="py-8">
+        <div class="container">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 scroll-reveal">
+                <div class="text-center p-6 border-2 border-cyan-400 rounded-lg" style="background: rgba(0, 255, 255, 0.05); box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);">
+                    <div class="text-4xl font-black mb-2" style="color: var(--neon-cyan); font-family: 'Orbitron', sans-serif;" id="total-players">0</div>
+                    <p style="color: var(--text-muted);">SURVIVORS</p>
+                </div>
+                <div class="text-center p-6 border-2 border-pink-500 rounded-lg" style="background: rgba(255, 0, 170, 0.05); box-shadow: 0 0 20px rgba(255, 0, 170, 0.3);">
+                    <div class="text-4xl font-black mb-2" style="color: var(--neon-pink); font-family: 'Orbitron', sans-serif;" id="total-games">0</div>
+                    <p style="color: var(--text-muted);">TOTAL ATTEMPTS</p>
+                </div>
+                <div class="text-center p-6 border-2 border-green-400 rounded-lg" style="background: rgba(0, 255, 136, 0.05); box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);">
+                    <div class="text-4xl font-black mb-2" style="color: var(--neon-green); font-family: 'Orbitron', sans-serif;" id="top-score">0</div>
+                    <p style="color: var(--text-muted);">HIGHEST SCORE</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Controls -->
+    <section class="py-8">
+        <div class="container">
+            <div class="flex flex-wrap gap-4 justify-between items-center scroll-reveal">
+                <div class="flex gap-2 flex-wrap">
+                    <button onclick="LeaderboardUtils.sortBy('score')" class="neon-btn sort-btn active">
+                        <i class="fas fa-sort-amount-down mr-2"></i> BY SCORE
+                    </button>
+                    <button onclick="LeaderboardUtils.sortBy('date')" class="neon-btn sort-btn">
+                        <i class="fas fa-calendar mr-2"></i> BY DATE
+                    </button>
+                    <button onclick="LeaderboardUtils.sortBy('name')" class="neon-btn sort-btn">
+                        <i class="fas fa-user mr-2"></i> BY NAME
+                    </button>
+                    <button onclick="LeaderboardUtils.sortBy('game')" class="neon-btn sort-btn">
+                        <i class="fas fa-gamepad mr-2"></i> BY GAME
+                    </button>
+                </div>
+                <div class="flex gap-2 flex-wrap">
+                    <button onclick="LeaderboardUtils.generateDemoScores()" class="neon-btn neon-btn-green">
+                        <i class="fas fa-database mr-2"></i> DEMO DATA
+                    </button>
+                    <button onclick="LeaderboardUtils.confirmClearLeaderboard()" class="neon-btn neon-btn-red">
+                        <i class="fas fa-trash mr-2"></i> CLEAR ALL
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Filter Buttons -->
+            <div class="flex gap-2 flex-wrap mt-4 scroll-reveal">
+                <p style="color: var(--text-muted); margin-right: 1rem; display: flex; align-items: center;">
+                    <i class="fas fa-filter mr-2"></i> FILTER BY GAME:
+                </p>
+                <button onclick="LeaderboardUtils.filterByGame('all')" class="px-4 py-2 border border-cyan-400 rounded filter-btn active" style="color: var(--neon-cyan); transition: all 0.3s;">
+                    ALL
+                </button>
+                <button onclick="LeaderboardUtils.filterByGame('Reaction Trial')" class="px-4 py-2 border border-cyan-400 rounded filter-btn" style="color: var(--text-muted); transition: all 0.3s;">
+                    Reaction Trial
+                </button>
+                <button onclick="LeaderboardUtils.filterByGame('Memory Grid')" class="px-4 py-2 border border-pink-500 rounded filter-btn" style="color: var(--text-muted); transition: all 0.3s;">
+                    Memory Grid
+                </button>
+                <button onclick="LeaderboardUtils.filterByGame('Survival Clicker')" class="px-4 py-2 border border-red-500 rounded filter-btn" style="color: var(--text-muted); transition: all 0.3s;">
+                    Survival Clicker
+                </button>
+                <button onclick="LeaderboardUtils.filterByGame('Escape Timer')" class="px-4 py-2 border border-green-400 rounded filter-btn" style="color: var(--text-muted); transition: all 0.3s;">
+                    Escape Timer
+                </button>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Leaderboard Table -->
+    <section class="py-8 pb-20">
+        <div class="container">
+            <div class="overflow-x-auto scroll-reveal">
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>RANK</th>
+                            <th>PLAYER</th>
+                            <th>GAME</th>
+                            <th>SCORE</th>
+                            <th>DATE</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboard-body">
+                        <!-- Leaderboard data will be loaded here -->
+                        <tr>
+                            <td colspan="5" style="text-align: center; padding: 3rem;">
+                                <i class="fas fa-spinner fa-spin" style="font-size: 3rem; color: var(--neon-cyan);"></i>
+                                <br><br>
+                                LOADING NEXUS DATA...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-section">
+                <h3>⬡ NEXUS TRIALS</h3>
+                <p>12 Trials. 1 Survivor. Zero Mercy.</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem;">
+                    The ultimate test of reflexes, memory, and survival instinct.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>NAVIGATION</h3>
+                <a href="index.html">Home</a>
+                <a href="games.html">Games</a>
+                <a href="leaderboard.html">Leaderboard</a>
+                <a href="register.html">Register</a>
+                <a href="about.html">About</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>TRIALS</h3>
+                <a href="game-reaction.html">Reaction Trial</a>
+                <a href="game-memory.html">Memory Grid</a>
+                <a href="game-survival.html">Survival Clicker</a>
+                <a href="game-escape.html">Escape Timer</a>
+            </div>
+            
+            <div class="footer-section">
+                <h3>CONNECT</h3>
+                <div class="social-links">
+                    <a href="#" title="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+                    <a href="#" title="Discord"><i class="fab fa-discord"></i></a>
+                    <a href="#" title="YouTube"><i class="fab fa-youtube"></i></a>
+                    <a href="#" title="Twitch"><i class="fab fa-twitch"></i></a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            © 2157 NEXUS CORP. ALL RIGHTS RESERVED.
+        </div>
+    </footer>
+    
+    <style>
+        .filter-btn.active, .sort-btn.active {
+            background: var(--neon-cyan);
+            color: var(--bg-dark);
+            box-shadow: 0 0 20px var(--neon-cyan);
+        }
+    </style>
+    
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/games.js"></script>
+    <script src="js/leaderboard.js"></script>
+</body>
+</html>
